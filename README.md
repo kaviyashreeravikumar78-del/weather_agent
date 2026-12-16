@@ -1,10 +1,6 @@
 # AI Weather Agent (terminal + email)
 
-## Setup (Windows)
-1. Right-click `WeatherAgent.zip` > **Extract All**.
-2. VS Code > **File > Open Folder** > choose the `WeatherAgent` folder that contains `agent.py`.
-3. **Terminal > New Terminal** (PowerShell). Install [Python 3.10+](https://www.python.org/downloads/) first if needed (tick "Add to PATH").
-4. Run:
+Run
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -58,10 +54,3 @@ Terminal / Email -> Groq parses to JSON -> validate -> coordinates
 - **APScheduler** runs jobs at set times; **SQLite** (`weather.db`, created automatically) stores them.
 - **IMAP** reads incoming mail; **SMTP** (with STARTTLS) sends structured HTML + plain-text (`multipart/alternative`) emails.
 - **`.env`** keeps secrets out of the code.
-
-## Limitations
-- **IMD scraping is unverified live.** The page address contains "test", and the copy checked while building was old. If it is more than a day old, unreachable or changed, the terminal logs it and emails omit IMD clutter to use Open-Meteo cleanly. It works only within about 30 km of the configured station. IMD's disclaimer page does not mention automated access, so check their terms; to disable, set `IMD_STATION=0,0`.
-- Forecasts cover today and tomorrow. Schedules are one-time or daily.
-- A clarification question needs you to resend the full instruction.
-- With Gmail IMAP, mail must pass DMARC (normal for Gmail senders).
-- Each instruction and report uses Groq calls; advice is guidance, not an official warning.
